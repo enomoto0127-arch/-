@@ -209,30 +209,38 @@ h2.title{
 /* =========================================================
    ② キャンペーン説明
    ========================================================= */
-.campaign{background:var(--off-white);position:relative;overflow:hidden;}
+/* 文字の下にオイルの見せ場を作りつつ、テキストは前面＋フロスト背景で可読性を確保 */
+.campaign{
+  background:var(--off-white);position:relative;overflow:hidden;
+  padding-bottom:clamp(150px,42vw,210px);
+}
 .campaign .lead{margin-top:6px;}
-/* テキストを前面に（画像の上に文字が重なる）＋ 光のハローで視認性を確保 */
 .campaign .eyebrow,
 .campaign .title,
 .campaign .rule,
-.campaign .lead{position:relative;z-index:2;}
-.campaign .lead{
-  text-shadow:0 0 14px var(--off-white),0 0 14px var(--off-white),
-              0 0 7px var(--off-white),0 0 3px var(--off-white);
+.campaign .copy,
+.campaign__copy{position:relative;z-index:2;}
+/* テキスト背面のフロストガラス（背後のオイルを柔らかくぼかして文字を読みやすく） */
+.campaign__copy::before{
+  content:"";position:absolute;inset:-16px -18px;border-radius:22px;z-index:-1;
+  background:linear-gradient(180deg,rgba(250,249,247,.9) 0%,rgba(250,249,247,.7) 100%);
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);
+          mask-image:linear-gradient(180deg,#000 78%,transparent 100%);
 }
-/* プレゼントのミニオイルを右下に大きく配置（文字の背面）＋ ゆらぎアニメーション */
+/* プレゼントのミニオイルを右下の見せ場に大きく配置＋ゆらぎアニメーション */
 .campaign__oils{
-  position:absolute;right:2px;bottom:clamp(-24px,-5vw,-8px);z-index:1;
+  position:absolute;right:2px;bottom:clamp(16px,6vw,44px);z-index:1;
   display:flex;align-items:flex-end;pointer-events:none;
 }
 .campaign__oils .mini{
-  width:clamp(82px,26vw,124px);height:auto;
-  filter:drop-shadow(0 16px 22px rgba(60,46,26,.20));
+  width:clamp(88px,28vw,132px);height:auto;
+  filter:drop-shadow(0 18px 24px rgba(60,46,26,.22));
   animation:oilFloat 5.4s var(--ease) infinite;
 }
 .campaign__oils .mini + .mini{margin-left:-18px;}
 .campaign__oils .mini--mid{
-  width:clamp(94px,30vw,142px);position:relative;z-index:1;
+  width:clamp(100px,32vw,150px);position:relative;z-index:1;
   animation-duration:6.4s;animation-delay:-1.3s;
 }
 .campaign__oils .mini:nth-child(3){animation-duration:5.8s;animation-delay:-.7s;}
@@ -500,14 +508,16 @@ h2.title{
   <span class="eyebrow reveal">Special for you</span>
   <h2 class="title reveal d1">ワンランク上の美しさを、<br>体験しませんか？</h2>
   <div class="rule reveal d2"></div>
-  <p class="lead reveal d2">
-    ご予約いただいた Aujua トリートメントを<br>
-    ワンランク上へ変更されたお客様限定で、<br>
-    <b>Maison Orchidée</b> オイルをプレゼントしています。
-  </p>
-  <p class="lead reveal d3" style="margin-top:22px;">
-    <span class="soft">担当スタイリストが、お客様の髪質に合わせて<br>最適な組み合わせをご提案いたします。</span>
-  </p>
+  <div class="campaign__copy">
+    <p class="lead reveal d2">
+      ご予約いただいた Aujua トリートメントを<br>
+      ワンランク上へ変更されたお客様限定で、<br>
+      <b>Maison Orchidée</b> オイルをプレゼントしています。
+    </p>
+    <p class="lead reveal d3" style="margin-top:22px;">
+      <span class="soft">担当スタイリストが、お客様の髪質に合わせて<br>最適な組み合わせをご提案いたします。</span>
+    </p>
+  </div>
   <div class="campaign__oils reveal d3" aria-hidden="true">
     <img class="mini" src="images/mini-care.png" alt="">
     <img class="mini mini--mid" src="images/mini-gloss.png" alt="">

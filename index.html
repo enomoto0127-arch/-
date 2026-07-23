@@ -209,20 +209,20 @@ h2.title{
 /* =========================================================
    ② キャンペーン説明
    ========================================================= */
-.campaign{background:var(--off-white);}
+.campaign{background:var(--off-white);position:relative;overflow:hidden;}
 .campaign .lead{margin-top:6px;}
-/* プレゼントのミニオイルを右下に配置（白背景はmultiplyで馴染ませる） */
+/* プレゼントのミニオイルを右下に大きく配置し、テキストへ重ねる */
 .campaign__oils{
-  display:flex;justify-content:flex-end;align-items:flex-end;
-  margin-top:30px;padding-right:2px;
+  position:absolute;right:4px;bottom:clamp(16px,5vw,40px);z-index:2;
+  display:flex;align-items:flex-end;pointer-events:none;
 }
 .campaign__oils .mini{
-  width:clamp(52px,16vw,72px);height:auto;
-  filter:drop-shadow(0 12px 16px rgba(90,74,48,.16));
+  width:clamp(82px,26vw,124px);height:auto;
+  filter:drop-shadow(0 16px 22px rgba(60,46,26,.24));
 }
-.campaign__oils .mini + .mini{margin-left:-10px;}
+.campaign__oils .mini + .mini{margin-left:-18px;}
 .campaign__oils .mini--mid{
-  width:clamp(58px,18vw,82px);position:relative;z-index:1;
+  width:clamp(94px,30vw,142px);position:relative;z-index:1;
 }
 .rule{
   width:40px;height:2px;background:var(--gold);

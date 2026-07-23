@@ -302,18 +302,12 @@ h2.title{
   font-size:14.5px;color:var(--ink);display:flex;align-items:center;gap:11px;
 }
 .gcard li svg{flex:none;width:16px;height:16px;color:var(--gold);}
+/* Premium はデザイン済みカード画像をそのまま表示 */
 .gcard--premium{
-  background:linear-gradient(165deg,#241f18 0%,#3a3226 100%);
-  border:none;color:#f3ede2;
-  box-shadow:0 24px 50px -22px rgba(60,48,30,.6);
+  padding:0;border:none;background:none;overflow:hidden;
+  box-shadow:0 24px 50px -22px rgba(90,60,80,.42);
 }
-.gcard--premium .gcard__name{color:#fff;}
-.gcard--premium .gcard__step{color:var(--gold-soft);}
-.gcard--premium li{color:#e9e1d2;}
-.gcard--premium li svg{color:var(--gold-soft);}
-.gcard--premium .gcard__tag{
-  color:#241f18;background:var(--gold-soft);border:none;font-weight:700;
-}
+.gcard--premium .gcard__full{width:100%;height:auto;display:block;}
 .gcard--popular .gcard__tag{
   color:var(--gold-deep);border-color:var(--gold-soft);background:#fbf6ec;
 }
@@ -566,15 +560,8 @@ h2.title{
     <div class="chevron reveal">{{CHEV}}</div>
 
     <div class="gcard gcard--premium reveal">
-      <span class="gcard__tag">最上級</span>
-      <div class="gcard__step">GRADE 03</div>
-      <div class="gcard__name">Premium</div>
-      <ul>
-        <li>{{CHECK}}最高レベルの集中補修</li>
-        <li>{{CHECK}}圧倒的な濡れ感のあるツヤ</li>
-        <li>{{CHECK}}芯からやわらかな質感</li>
-        <li>{{CHECK}}美しさが長く続く持続力</li>
-      </ul>
+      <img class="gcard__full" src="images/premium.jpg"
+           alt="Aujua Premium｜芯から満たし、ゆがみまで整える。アルティール×インメトリィ">
     </div>
 
   </div>

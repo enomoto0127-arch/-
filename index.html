@@ -209,15 +209,31 @@ h2.title{
 /* =========================================================
    ② キャンペーン説明
    ========================================================= */
-.campaign{background:var(--off-white);position:relative;overflow:hidden;}
+.campaign{
+  background:var(--off-white);position:relative;overflow:hidden;
+  padding-bottom:clamp(120px,34vw,180px);
+}
 .campaign .lead{margin-top:6px;}
-/* プレゼントのミニオイルを中央に配置。スクロールで手前へせり出す（JSで制御） */
+/* テキストは前面。背面のフロストで、被ってくるオイルの上でも読みやすく */
+.campaign .eyebrow,
+.campaign .title,
+.campaign .rule,
+.campaign__copy{position:relative;z-index:2;}
+.campaign__copy::before{
+  content:"";position:absolute;inset:-14px -18px;border-radius:22px;z-index:-1;
+  background:linear-gradient(180deg,rgba(250,249,247,.86) 0%,rgba(250,249,247,.64) 100%);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  -webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 100%);
+          mask-image:linear-gradient(180deg,#000 74%,transparent 100%);
+}
+/* プレゼントのミニオイルを中央に配置。スクロールで上昇し、文字セクションへ被さる（JS制御） */
 .campaign__oils{
+  position:absolute;left:0;right:0;margin:0 auto;width:max-content;
+  bottom:clamp(18px,6vw,44px);z-index:1;
   display:flex;justify-content:center;align-items:flex-end;
-  margin-top:clamp(40px,11vw,72px);
   transform-origin:center bottom;
   will-change:transform,opacity;
-  opacity:0;
+  opacity:0;pointer-events:none;
 }
 .campaign__oils .mini{
   width:clamp(92px,29vw,132px);height:auto;
@@ -494,14 +510,16 @@ h2.title{
   <span class="eyebrow reveal">Special for you</span>
   <h2 class="title reveal d1">ワンランク上の美しさを、<br>体験しませんか？</h2>
   <div class="rule reveal d2"></div>
-  <p class="lead reveal d2">
-    ご予約いただいた Aujua トリートメントを<br>
-    ワンランク上へ変更されたお客様限定で、<br>
-    <b>Maison Orchidée</b> オイルをプレゼントしています。
-  </p>
-  <p class="lead reveal d3" style="margin-top:22px;">
-    <span class="soft">担当スタイリストが、お客様の髪質に合わせて<br>最適な組み合わせをご提案いたします。</span>
-  </p>
+  <div class="campaign__copy">
+    <p class="lead reveal d2">
+      ご予約いただいた Aujua トリートメントを<br>
+      ワンランク上へ変更されたお客様限定で、<br>
+      <b>Maison Orchidée</b> オイルをプレゼントしています。
+    </p>
+    <p class="lead reveal d3" style="margin-top:22px;">
+      <span class="soft">担当スタイリストが、お客様の髪質に合わせて<br>最適な組み合わせをご提案いたします。</span>
+    </p>
+  </div>
   <div class="campaign__oils" aria-hidden="true">
     <img class="mini" src="images/mini-care.png" alt="">
     <img class="mini mini--mid" src="images/mini-gloss.png" alt="">
@@ -827,12 +845,12 @@ h2.title{
     var vh = window.innerHeight || document.documentElement.clientHeight;
     var center = r.top + r.height/2;
     // 画面下端(=0) → 画面の上寄り35%(=1) までを進捗に
-    var p = clamp((vh - center) / (vh * 0.65), 0, 1);
+    var p = clamp((vh - center) / (vh * 0.62), 0, 1);
     var eased = p*p*(3 - 2*p); // smoothstep
-    var scale = 0.78 + 0.34 * eased;   // 0.78 → 1.12
-    var ty = (1 - eased) * 54;          // 54px下から上昇
+    var scale = 0.82 + 0.30 * eased;              // 0.82 → 1.12
+    var ty = 46 - eased * 120;                     // +46(下) → -74(段落へ被さる)
     oils.style.transform = 'translateY(' + ty.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
-    oils.style.opacity = (0.35 + 0.65 * eased).toFixed(3);
+    oils.style.opacity = (0.30 + 0.70 * eased).toFixed(3);
   }
   function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', onScroll, {passive:true});

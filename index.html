@@ -110,22 +110,25 @@ h2.title{
   justify-content:flex-end;
   align-items:center;
   text-align:center;
-  padding:0 26px calc(70px + env(safe-area-inset-bottom));
+  padding:0 26px calc(104px + env(safe-area-inset-bottom));
   color:#fff;
   overflow:hidden;
 }
 .hero__bg{
   position:absolute;inset:0;z-index:0;
-  /* IMG: 美しいツヤ髪の女性（縦長・スマホ全画面） */
-  background:linear-gradient(160deg,#cbb9a3 0%,#a99680 42%,#6f6152 100%);
-  background-size:cover;background-position:center;
+  /* メインビジュアル：ツヤ髪の女性＋Maison Orchidée（画像URLは差し替えブロック参照） */
+  background-color:#d9cdbe;
+  background-size:cover;background-position:26% 42%;
   transform:scale(1.08);
   animation:heroZoom 9s var(--ease) forwards;
+}
+@media (min-width:760px){
+  .hero__bg{background-position:center 40%;}
 }
 @keyframes heroZoom{to{transform:scale(1);}}
 .hero__scrim{
   position:absolute;inset:0;z-index:1;
-  background:linear-gradient(180deg,rgba(20,18,15,.28) 0%,rgba(20,18,15,.05) 35%,rgba(20,18,15,.55) 100%);
+  background:linear-gradient(180deg,rgba(28,22,16,.30) 0%,rgba(28,22,16,.05) 30%,rgba(28,22,16,.20) 60%,rgba(24,18,12,.68) 100%);
 }
 .hero__inner{position:relative;z-index:2;max-width:560px;}
 .hero__brand{
@@ -358,6 +361,7 @@ h2.title{
    （画像は /images に配置。背景配置で見せているため
      比率が違う写真でも崩れません）
    ========================================================= */
+.hero__bg           {background-image:url("images/hero.jpg");}
 .gift-visual        {background-image:url("images/orchidee-hero.jpg");}
 .oil--care  .oil__photo{background-image:url("images/care.jpg");}
 .oil--gloss .oil__photo{background-image:url("images/gloss.jpg");}

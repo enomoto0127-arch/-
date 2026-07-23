@@ -243,6 +243,17 @@ h2.title{
   color:var(--muted);border:1px solid var(--gray);
   padding:4px 11px;border-radius:999px;
 }
+/* Light カード：上部に商品写真バナー */
+.gcard--light{padding-top:0;overflow:hidden;}
+.gcard--light .gcard__photo{
+  position:relative;height:160px;margin:0 -26px 24px;
+  background-color:var(--light-gray);background-size:cover;background-position:center 58%;
+  border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+}
+.gcard--light .gcard__tag{
+  top:16px;right:16px;background:rgba(255,255,255,.92);
+  border:none;color:var(--gold-deep);backdrop-filter:blur(6px);
+}
 .gcard__step{
   font-size:11px;letter-spacing:.28em;color:var(--gold);font-weight:600;
 }
@@ -367,6 +378,7 @@ h2.title{
    ========================================================= */
 .hero__bg           {background-image:url("images/hero.jpg");}
 .aujua-visual       {background-image:url("images/aujua.jpg");}
+.gcard--light .gcard__photo{background-image:url("images/quench.jpg");}
 .gift-visual        {background-image:url("images/orchidee-hero.jpg");}
 .oil--care  .oil__photo{background-image:url("images/care.jpg");}
 .oil--gloss .oil__photo{background-image:url("images/gloss.jpg");}
@@ -481,14 +493,16 @@ h2.title{
   <div class="aujua-visual reveal d2" role="img" aria-label="Aujua トリートメント"></div>
   <div class="grade-cards">
 
-    <div class="gcard reveal">
-      <span class="gcard__tag">はじめての方に</span>
+    <div class="gcard gcard--light reveal">
+      <div class="gcard__photo" role="img" aria-label="Aujua QUENCH トリートメント">
+        <span class="gcard__tag">はじめての方に</span>
+      </div>
       <div class="gcard__step">GRADE 01</div>
       <div class="gcard__name">Light</div>
       <ul>
         <li>{{CHECK}}基本補修でコンディションを整える</li>
         <li>{{CHECK}}なめらかな指通りへ</li>
-        <li>{{CHECK}}トリートメントが初めての方におすすめ</li>
+        <li>{{CHECK}}1ステップで手軽に仕上がる、シンプルなケア</li>
       </ul>
     </div>
 

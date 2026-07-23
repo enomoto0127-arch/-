@@ -211,19 +211,32 @@ h2.title{
    ========================================================= */
 .campaign{background:var(--off-white);position:relative;overflow:hidden;}
 .campaign .lead{margin-top:6px;}
-/* プレゼントのミニオイルを右下に大きく配置し、テキストへ重ねる */
+/* テキストを前面に（画像の上に文字が重なる）＋ 光のハローで視認性を確保 */
+.campaign .eyebrow,
+.campaign .title,
+.campaign .rule,
+.campaign .lead{position:relative;z-index:2;}
+.campaign .lead{
+  text-shadow:0 0 14px var(--off-white),0 0 14px var(--off-white),
+              0 0 7px var(--off-white),0 0 3px var(--off-white);
+}
+/* プレゼントのミニオイルを右下に大きく配置（文字の背面）＋ ゆらぎアニメーション */
 .campaign__oils{
-  position:absolute;right:4px;bottom:clamp(16px,5vw,40px);z-index:2;
+  position:absolute;right:2px;bottom:clamp(-24px,-5vw,-8px);z-index:1;
   display:flex;align-items:flex-end;pointer-events:none;
 }
 .campaign__oils .mini{
   width:clamp(82px,26vw,124px);height:auto;
-  filter:drop-shadow(0 16px 22px rgba(60,46,26,.24));
+  filter:drop-shadow(0 16px 22px rgba(60,46,26,.20));
+  animation:oilFloat 5.4s var(--ease) infinite;
 }
 .campaign__oils .mini + .mini{margin-left:-18px;}
 .campaign__oils .mini--mid{
   width:clamp(94px,30vw,142px);position:relative;z-index:1;
+  animation-duration:6.4s;animation-delay:-1.3s;
 }
+.campaign__oils .mini:nth-child(3){animation-duration:5.8s;animation-delay:-.7s;}
+@keyframes oilFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-11px);}}
 .rule{
   width:40px;height:2px;background:var(--gold);
   margin:0 0 30px;border-radius:2px;

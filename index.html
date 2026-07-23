@@ -303,9 +303,8 @@ h2.title{
 .gift-sec .head{text-align:center;}
 .gift-sec .head .rule{margin:18px auto 26px;}
 .gift-visual{
-  /* IMG: Maison Orchidée オイル3本のイメージ（横長） */
-  height:230px;border-radius:var(--radius-lg);margin:6px 0 20px;
-  background:linear-gradient(135deg,#efe7d8,#d9cbb4 60%,#c9b89b);
+  height:clamp(210px,58vw,300px);border-radius:var(--radius-lg);margin:6px 0 20px;
+  background-color:var(--light-gray);background-size:cover;background-position:center 42%;
 }
 .gift-meta{
   text-align:center;font-size:13px;color:var(--muted);margin-bottom:40px;
@@ -318,13 +317,11 @@ h2.title{
 }
 .oil:active{transform:scale(.99);}
 .oil.open{box-shadow:0 22px 44px -26px rgba(80,64,40,.5);}
-.oil__top{display:flex;align-items:center;gap:18px;padding:18px;}
-.oil__img{
-  width:88px;height:110px;flex:none;border-radius:14px;
+.oil__photo{
+  width:100%;aspect-ratio:16/10;
+  background-color:var(--light-gray);background-size:cover;background-position:center;
 }
-.oil--care .oil__img{background:linear-gradient(160deg,#e7d9c4,#c9b394);}
-.oil--gloss .oil__img{background:linear-gradient(160deg,#e4e6e1,#c4c9bf);}
-.oil--tint .oil__img{background:linear-gradient(160deg,#e6dfe6,#c3aec6);}
+.oil__body{display:flex;align-items:center;gap:16px;padding:20px;}
 .oil__head{flex:1;min-width:0;}
 .oil__kind{font-size:10px;letter-spacing:.24em;color:var(--gold);font-weight:600;}
 .oil__name{font-family:var(--serif);font-size:22px;color:var(--black);letter-spacing:.03em;margin:3px 0 4px;}
@@ -349,11 +346,22 @@ h2.title{
   max-height:0;overflow:hidden;transition:max-height .55s var(--ease);
 }
 .oil__detail-inner{
-  padding:0 18px 22px;font-size:14px;line-height:1.95;color:var(--ink);
-  border-top:1px solid var(--light-gray);margin:0 18px;padding:18px 0 4px;
+  font-size:14px;line-height:1.95;color:var(--ink);
+  border-top:1px solid var(--light-gray);margin:0 20px;padding:18px 0 4px;
 }
 .oil__detail-inner .pt{display:flex;gap:9px;margin-top:10px;font-size:13.5px;}
 .oil__detail-inner .pt svg{flex:none;width:15px;height:15px;color:var(--gold);margin-top:5px;}
+
+/* =========================================================
+   ★ 画像差し替えブロック
+   実写真の差し替えは、この4行のURLを変更するだけ。
+   （画像は /images に配置。背景配置で見せているため
+     比率が違う写真でも崩れません）
+   ========================================================= */
+.gift-visual        {background-image:url("images/orchidee-hero.jpg");}
+.oil--care  .oil__photo{background-image:url("images/care.jpg");}
+.oil--gloss .oil__photo{background-image:url("images/gloss.jpg");}
+.oil--tint  .oil__photo{background-image:url("images/tint.jpg");}
 
 /* =========================================================
    ⑥ 髪質診断風おすすめ
@@ -563,7 +571,7 @@ h2.title{
       カラーを美しく魅せる、ケア＆スタイリング。
     </p>
   </div>
-  <div class="gift-visual ph reveal d2" data-label="Maison Orchidée"></div>
+  <div class="gift-visual reveal d2" role="img" aria-label="Maison Orchidée のオイル"></div>
   <p class="gift-meta reveal d3">
     <b>Maison Orchidée</b> 20mL ／ 3種類から1本プレゼント<br>
     オーキッドエキス・アルガンオイル配合<br>
@@ -574,8 +582,8 @@ h2.title{
 
     <!-- CARE OIL -->
     <div class="oil oil--care reveal" role="button" tabindex="0" aria-expanded="false">
-      <div class="oil__top">
-        <div class="oil__img ph" data-label="CARE"></div>
+      <div class="oil__photo"></div>
+      <div class="oil__body">
         <div class="oil__head">
           <div class="oil__kind">CARE OIL</div>
           <div class="oil__name">ダメージ補修</div>
@@ -596,8 +604,8 @@ h2.title{
 
     <!-- GLOSS OIL -->
     <div class="oil oil--gloss reveal d1" role="button" tabindex="0" aria-expanded="false">
-      <div class="oil__top">
-        <div class="oil__img ph" data-label="GLOSS"></div>
+      <div class="oil__photo"></div>
+      <div class="oil__body">
         <div class="oil__head">
           <div class="oil__kind">GLOSS OIL</div>
           <div class="oil__name">自然なツヤ</div>
@@ -618,8 +626,8 @@ h2.title{
 
     <!-- TINT OIL -->
     <div class="oil oil--tint reveal d2" role="button" tabindex="0" aria-expanded="false">
-      <div class="oil__top">
-        <div class="oil__img ph" data-label="TINT"></div>
+      <div class="oil__photo"></div>
+      <div class="oil__body">
         <div class="oil__head">
           <div class="oil__kind">TINT OIL</div>
           <div class="oil__name">ブリーチ毛専用</div>

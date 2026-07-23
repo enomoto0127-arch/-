@@ -211,6 +211,19 @@ h2.title{
    ========================================================= */
 .campaign{background:var(--off-white);}
 .campaign .lead{margin-top:6px;}
+/* プレゼントのミニオイルを右下に配置（白背景はmultiplyで馴染ませる） */
+.campaign__oils{
+  display:flex;justify-content:flex-end;align-items:flex-end;
+  margin-top:30px;padding-right:2px;
+}
+.campaign__oils .mini{
+  width:clamp(52px,16vw,72px);height:auto;
+  filter:drop-shadow(0 12px 16px rgba(90,74,48,.16));
+}
+.campaign__oils .mini + .mini{margin-left:-10px;}
+.campaign__oils .mini--mid{
+  width:clamp(58px,18vw,82px);position:relative;z-index:1;
+}
 .rule{
   width:40px;height:2px;background:var(--gold);
   margin:0 0 30px;border-radius:2px;
@@ -482,6 +495,11 @@ h2.title{
   <p class="lead reveal d3" style="margin-top:22px;">
     <span class="soft">担当スタイリストが、お客様の髪質に合わせて<br>最適な組み合わせをご提案いたします。</span>
   </p>
+  <div class="campaign__oils reveal d3" aria-hidden="true">
+    <img class="mini" src="images/mini-care.png" alt="">
+    <img class="mini mini--mid" src="images/mini-gloss.png" alt="">
+    <img class="mini" src="images/mini-tint.png" alt="">
+  </div>
 </section>
 
 <!-- ===================== ③ Aujua 比較カード ===================== -->

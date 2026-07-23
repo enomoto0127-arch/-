@@ -243,14 +243,14 @@ h2.title{
   color:var(--muted);border:1px solid var(--gray);
   padding:4px 11px;border-radius:999px;
 }
-/* Light カード：上部に商品写真バナー */
-.gcard--light{padding-top:0;overflow:hidden;}
-.gcard--light .gcard__photo{
+/* 商品写真バナー付きカード（Light / Standard） */
+.gcard--photo{padding-top:0;overflow:hidden;}
+.gcard--photo .gcard__photo{
   position:relative;height:160px;margin:0 -26px 24px;
-  background-color:var(--light-gray);background-size:cover;background-position:center 58%;
+  background-color:var(--light-gray);background-size:cover;background-position:center;
   border-radius:var(--radius-lg) var(--radius-lg) 0 0;
 }
-.gcard--light .gcard__tag{
+.gcard.gcard--photo .gcard__tag{
   top:16px;right:16px;background:rgba(255,255,255,.92);
   border:none;color:var(--gold-deep);backdrop-filter:blur(6px);
 }
@@ -378,7 +378,8 @@ h2.title{
    ========================================================= */
 .hero__bg           {background-image:url("images/hero.jpg");}
 .aujua-visual       {background-image:url("images/aujua.jpg");}
-.gcard--light .gcard__photo{background-image:url("images/quench.jpg");}
+.gcard--light .gcard__photo{background-image:url("images/quench.jpg");background-position:center 58%;}
+.gcard--std   .gcard__photo{background-image:url("images/aquaveer.jpg");background-position:center 46%;}
 .gift-visual        {background-image:url("images/orchidee-hero.jpg");}
 .oil--care  .oil__photo{background-image:url("images/care.jpg");}
 .oil--gloss .oil__photo{background-image:url("images/gloss.jpg");}
@@ -493,7 +494,7 @@ h2.title{
   <div class="aujua-visual reveal d2" role="img" aria-label="Aujua トリートメント"></div>
   <div class="grade-cards">
 
-    <div class="gcard gcard--light reveal">
+    <div class="gcard gcard--photo gcard--light reveal">
       <div class="gcard__photo" role="img" aria-label="Aujua QUENCH トリートメント">
         <span class="gcard__tag">はじめての方に</span>
       </div>
@@ -508,14 +509,16 @@ h2.title{
 
     <div class="chevron reveal">{{CHEV}}</div>
 
-    <div class="gcard gcard--popular reveal">
-      <span class="gcard__tag">人気 No.1</span>
+    <div class="gcard gcard--popular gcard--photo gcard--std reveal">
+      <div class="gcard__photo" role="img" aria-label="Aujua AQUAVEER 4ステップトリートメント">
+        <span class="gcard__tag">人気 No.1</span>
+      </div>
       <div class="gcard__step">GRADE 02</div>
       <div class="gcard__name">Standard</div>
       <ul>
-        <li>{{CHECK}}髪の内部まで補修</li>
-        <li>{{CHECK}}指先まで届くツヤUP</li>
-        <li>{{CHECK}}扱いやすいまとまりのある髪へ</li>
+        <li>{{CHECK}}4ステップの本格トリートメント</li>
+        <li>{{CHECK}}5種のラインナップから髪質に合わせてセレクト</li>
+        <li>{{CHECK}}シャンプーブースで内部と外部をしっかり補修</li>
       </ul>
     </div>
 

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>COTOCO｜今日だけの、髪へのご褒美</title>
+<meta name="description" content="本日Aujuaトリートメントをワンランク上へグレードアップされたお客様限定。Maison Orchidée 20mLオイルをプレゼント。">
+<style>
+/* =========================================================
+   COTOCO 店内キャンペーンLP
+   ---------------------------------------------------------
+   カラーパレット（CSS変数）
+   画像はすべて .ph（プレースホルダー）クラスの背景で構成。
+   後から background-image を差し替えるだけで実画像に変更可能。
+   差し替え箇所には  /* IMG: 説明 */ /* コメントを記載。
+   ========================================================= */
+:root{
+  --white:#ffffff;
+  --off-white:#faf9f7;
+  --light-gray:#f2f1ee;
+  --gray:#e4e2dd;
+  --beige:#e9e1d4;
+  --beige-soft:#f4efe7;
+  --black:#1a1a1a;
+  --ink:#2b2b2b;
+  --muted:#8a857c;
+  --gold:#b8985a;
+  --gold-soft:#cbb483;
+  --gold-deep:#9c7d42;
+  --radius:20px;
+  --radius-lg:28px;
+  --ease:cubic-bezier(.16,.68,.32,1);
+  --serif:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.9;
+  letter-spacing:.03em;
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+
+/* ---------- レイアウト共通 ---------- */
+.section{
+  padding:clamp(88px,16vw,150px) 24px;
+  max-width:720px;
+  margin:0 auto;
+}
+.section--tight{padding-top:clamp(56px,10vw,90px);}
+.eyebrow{
+  font-size:12px;
+  letter-spacing:.32em;
+  color:var(--gold);
+  font-weight:600;
+  text-transform:uppercase;
+  margin-bottom:22px;
+  display:block;
+}
+h2.title{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(25px,6.6vw,36px);
+  line-height:1.5;
+  letter-spacing:.02em;
+  color:var(--black);
+  margin-bottom:26px;
+}
+.lead{
+  font-size:clamp(15px,4vw,17px);
+  color:var(--ink);
+  line-height:2.05;
+}
+.lead .soft{color:var(--muted);font-size:.94em;}
+
+/* ---------- 画像プレースホルダー ---------- */
+.ph{
+  background-color:var(--beige-soft);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  position:relative;
+  overflow:hidden;
+}
+.ph::after{ /* ダミー時のラベル。実画像差し替え時は自動で隠れる */
+  content:attr(data-label);
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;letter-spacing:.25em;color:rgba(120,110,95,.5);
+  font-weight:500;text-transform:uppercase;pointer-events:none;
+}
+.ph[style*="url"]::after{display:none;}
+
+/* =========================================================
+   ① ファーストビュー
+   ========================================================= */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  text-align:center;
+  padding:0 26px calc(70px + env(safe-area-inset-bottom));
+  color:#fff;
+  overflow:hidden;
+}
+.hero__bg{
+  position:absolute;inset:0;z-index:0;
+  /* IMG: 美しいツヤ髪の女性（縦長・スマホ全画面） */
+  background:linear-gradient(160deg,#cbb9a3 0%,#a99680 42%,#6f6152 100%);
+  background-size:cover;background-position:center;
+  transform:scale(1.08);
+  animation:heroZoom 9s var(--ease) forwards;
+}
+@keyframes heroZoom{to{transform:scale(1);}}
+.hero__scrim{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(20,18,15,.28) 0%,rgba(20,18,15,.05) 35%,rgba(20,18,15,.55) 100%);
+}
+.hero__inner{position:relative;z-index:2;max-width:560px;}
+.hero__brand{
+  font-family:var(--serif);
+  letter-spacing:.5em;
+  font-size:14px;
+  font-weight:500;
+  margin-bottom:34px;
+  opacity:0;
+  padding-left:.5em;
+  animation:fadeUp 1.1s var(--ease) .3s forwards;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(30px,8.8vw,46px);
+  line-height:1.5;
+  letter-spacing:.03em;
+  text-shadow:0 2px 30px rgba(0,0,0,.3);
+  opacity:0;
+  animation:fadeUp 1.2s var(--ease) .6s forwards;
+}
+.hero h1 .accent{color:var(--gold-soft);}
+.hero__sub{
+  margin-top:30px;
+  font-size:14px;
+  line-height:2;
+  letter-spacing:.05em;
+  opacity:0;
+  animation:fadeUp 1.2s var(--ease) 1s forwards;
+}
+.hero__sub .badge{
+  display:inline-block;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:999px;
+  padding:7px 18px;
+  font-size:11px;
+  letter-spacing:.18em;
+  margin-bottom:18px;
+  backdrop-filter:blur(4px);
+}
+.hero__sub .gift{
+  font-family:var(--serif);
+  font-size:17px;
+  letter-spacing:.06em;
+  display:block;
+  margin-top:6px;
+}
+.hero__sub .gift b{color:var(--gold-soft);font-weight:500;}
+.scroll-cue{
+  position:absolute;left:50%;bottom:26px;z-index:2;
+  transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  opacity:0;animation:fadeIn 1s ease 1.8s forwards;
+}
+.scroll-cue span{font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.8);}
+.scroll-cue .line{
+  width:1px;height:44px;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));
+  animation:scrollLine 2.2s var(--ease) infinite;
+  transform-origin:top;
+}
+@keyframes scrollLine{0%{transform:scaleY(0);opacity:0;}40%{opacity:1;}100%{transform:scaleY(1);opacity:0;}}
+
+/* =========================================================
+   スクロール・フェードイン
+   ========================================================= */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);}
+.reveal.in{opacity:1;transform:none;}
+.reveal.d1{transition-delay:.08s;}
+.reveal.d2{transition-delay:.16s;}
+.reveal.d3{transition-delay:.24s;}
+.reveal.d4{transition-delay:.32s;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+@keyframes fadeIn{to{opacity:1;}}
+
+/* =========================================================
+   ② キャンペーン説明
+   ========================================================= */
+.campaign{background:var(--off-white);}
+.campaign .lead{margin-top:6px;}
+.rule{
+  width:40px;height:2px;background:var(--gold);
+  margin:0 0 30px;border-radius:2px;
+}
+
+/* =========================================================
+   ③ Aujua 比較カード
+   ========================================================= */
+.compare{max-width:760px;}
+.compare .head{text-align:center;}
+.compare .head .rule{margin:18px auto 0;}
+.grade-cards{
+  display:flex;flex-direction:column;gap:16px;margin-top:44px;
+}
+.gcard{
+  background:var(--white);
+  border:1px solid var(--gray);
+  border-radius:var(--radius-lg);
+  padding:28px 26px;
+  position:relative;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.gcard__tag{
+  position:absolute;top:22px;right:22px;
+  font-size:10px;letter-spacing:.16em;font-weight:600;
+  color:var(--muted);border:1px solid var(--gray);
+  padding:4px 11px;border-radius:999px;
+}
+.gcard__step{
+  font-size:11px;letter-spacing:.28em;color:var(--gold);font-weight:600;
+}
+.gcard__name{
+  font-family:var(--serif);font-size:27px;font-weight:500;letter-spacing:.04em;
+  color:var(--black);margin:6px 0 20px;
+}
+.gcard ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.gcard li{
+  font-size:14.5px;color:var(--ink);display:flex;align-items:center;gap:11px;
+}
+.gcard li svg{flex:none;width:16px;height:16px;color:var(--gold);}
+.gcard--premium{
+  background:linear-gradient(165deg,#241f18 0%,#3a3226 100%);
+  border:none;color:#f3ede2;
+  box-shadow:0 24px 50px -22px rgba(60,48,30,.6);
+}
+.gcard--premium .gcard__name{color:#fff;}
+.gcard--premium .gcard__step{color:var(--gold-soft);}
+.gcard--premium li{color:#e9e1d2;}
+.gcard--premium li svg{color:var(--gold-soft);}
+.gcard--premium .gcard__tag{
+  color:#241f18;background:var(--gold-soft);border:none;font-weight:700;
+}
+.gcard--popular .gcard__tag{
+  color:var(--gold-deep);border-color:var(--gold-soft);background:#fbf6ec;
+}
+.chevron{
+  display:flex;justify-content:center;color:var(--gray);
+  margin:-4px 0;
+}
+.chevron svg{width:22px;height:22px;animation:bob 2.4s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
+
+/* =========================================================
+   ④ グレードアップ例
+   ========================================================= */
+.upgrade{background:var(--beige-soft);}
+.upgrade .head{text-align:center;}
+.up-flow{
+  display:flex;flex-direction:column;gap:14px;margin-top:40px;
+}
+.up-row{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+  background:var(--white);border-radius:var(--radius);
+  padding:22px 20px;box-shadow:0 12px 30px -20px rgba(80,64,40,.35);
+}
+.up-cell{text-align:center;}
+.up-cell .lbl{font-size:11px;letter-spacing:.2em;color:var(--muted);}
+.up-cell .nm{font-family:var(--serif);font-size:21px;color:var(--black);margin-top:2px;letter-spacing:.03em;}
+.up-cell .pr{font-size:12px;color:var(--muted);margin-top:5px;}
+.up-cell.to .nm{color:var(--gold-deep);}
+.up-arrow{
+  display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--gold);
+}
+.up-arrow svg{width:26px;height:26px;}
+.up-arrow .diff{font-size:11px;font-weight:600;color:var(--gold-deep);white-space:nowrap;}
+.up-note{
+  text-align:center;font-size:12.5px;color:var(--muted);margin-top:24px;line-height:1.9;
+}
+
+/* =========================================================
+   ⑤ プレゼント紹介（Maison Orchidée）
+   ========================================================= */
+.gift-sec .head{text-align:center;}
+.gift-sec .head .rule{margin:18px auto 26px;}
+.gift-visual{
+  /* IMG: Maison Orchidée オイル3本のイメージ（横長） */
+  height:230px;border-radius:var(--radius-lg);margin:6px 0 20px;
+  background:linear-gradient(135deg,#efe7d8,#d9cbb4 60%,#c9b89b);
+}
+.gift-meta{
+  text-align:center;font-size:13px;color:var(--muted);margin-bottom:40px;
+}
+.gift-meta a{color:var(--gold-deep);border-bottom:1px solid var(--gold-soft);padding-bottom:1px;}
+.oil-cards{display:flex;flex-direction:column;gap:16px;}
+.oil{
+  background:var(--white);border:1px solid var(--gray);border-radius:var(--radius-lg);
+  overflow:hidden;cursor:pointer;transition:box-shadow .5s var(--ease),transform .5s var(--ease);
+}
+.oil:active{transform:scale(.99);}
+.oil.open{box-shadow:0 22px 44px -26px rgba(80,64,40,.5);}
+.oil__top{display:flex;align-items:center;gap:18px;padding:18px;}
+.oil__img{
+  width:88px;height:110px;flex:none;border-radius:14px;
+}
+.oil--care .oil__img{background:linear-gradient(160deg,#e7d9c4,#c9b394);}
+.oil--gloss .oil__img{background:linear-gradient(160deg,#e4e6e1,#c4c9bf);}
+.oil--tint .oil__img{background:linear-gradient(160deg,#e6dfe6,#c3aec6);}
+.oil__head{flex:1;min-width:0;}
+.oil__kind{font-size:10px;letter-spacing:.24em;color:var(--gold);font-weight:600;}
+.oil__name{font-family:var(--serif);font-size:22px;color:var(--black);letter-spacing:.03em;margin:3px 0 4px;}
+.oil__tease{font-size:12.5px;color:var(--muted);line-height:1.7;}
+.oil__toggle{
+  flex:none;width:30px;height:30px;border-radius:50%;
+  border:1px solid var(--gray);display:flex;align-items:center;justify-content:center;
+  color:var(--muted);transition:transform .4s var(--ease),background .4s;
+}
+.oil.open .oil__toggle{transform:rotate(45deg);background:var(--beige-soft);}
+.oil__toggle svg{width:14px;height:14px;}
+.oil__detail{
+  max-height:0;overflow:hidden;transition:max-height .55s var(--ease);
+}
+.oil__detail-inner{
+  padding:0 18px 22px;font-size:14px;line-height:1.95;color:var(--ink);
+  border-top:1px solid var(--light-gray);margin:0 18px;padding:18px 0 4px;
+}
+.oil__detail-inner .pt{display:flex;gap:9px;margin-top:10px;font-size:13.5px;}
+.oil__detail-inner .pt svg{flex:none;width:15px;height:15px;color:var(--gold);margin-top:5px;}
+
+/* =========================================================
+   ⑥ 髪質診断風おすすめ
+   ========================================================= */
+.diagnose{background:var(--off-white);}
+.diagnose .head{text-align:center;}
+.diagnose .head .rule{margin:18px auto 0;}
+.dg-list{display:flex;flex-direction:column;gap:14px;margin-top:42px;}
+.dg{
+  display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:16px;
+  background:var(--white);border:1px solid var(--gray);border-radius:var(--radius);
+  padding:20px 22px;transition:border-color .4s;
+}
+.dg__icon{
+  grid-row:1/2;grid-column:1/2;justify-self:start;
+}
+.dg__q{font-size:15px;color:var(--ink);grid-column:1/2;}
+.dg__ic{
+  width:42px;height:42px;border-radius:12px;background:var(--beige-soft);
+  display:flex;align-items:center;justify-content:center;color:var(--gold-deep);
+}
+.dg{grid-template-columns:auto 1fr auto;}
+.dg__ic svg{width:21px;height:21px;}
+.dg__arrow{color:var(--gray);display:flex;}
+.dg__arrow svg{width:20px;height:20px;}
+.dg__ans{
+  font-family:var(--serif);font-size:19px;letter-spacing:.06em;color:var(--gold-deep);
+  border:1px solid var(--gold-soft);border-radius:999px;padding:6px 18px;background:#fbf7ef;
+  white-space:nowrap;
+}
+
+/* =========================================================
+   ⑦ クロージング
+   ========================================================= */
+.closing{
+  text-align:center;background:linear-gradient(180deg,var(--off-white),var(--white));
+}
+.closing__mark{
+  font-family:var(--serif);letter-spacing:.5em;padding-left:.5em;
+  color:var(--gold);font-size:13px;margin-bottom:28px;
+}
+.closing h2{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(21px,5.6vw,28px);line-height:1.85;color:var(--black);
+  letter-spacing:.03em;
+}
+.closing p{margin-top:26px;font-size:14px;color:var(--muted);line-height:2;}
+.closing__hair{
+  width:56px;height:1px;background:var(--gold-soft);margin:38px auto 0;
+}
+.footer{
+  text-align:center;padding:40px 24px calc(46px + env(safe-area-inset-bottom));
+  font-size:11px;letter-spacing:.24em;color:var(--muted);
+}
+.footer .b{font-family:var(--serif);letter-spacing:.4em;color:var(--ink);font-size:13px;display:block;margin-bottom:8px;}
+
+@media (min-width:640px){
+  .oil__img{width:104px;height:128px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  .reveal{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== ① ファーストビュー ===================== -->
+<header class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__scrim"></div>
+  <div class="hero__inner">
+    <div class="hero__brand">COTOCO</div>
+    <h1>今日だけ、<br>髪にもうひとつ<br><span class="accent">上のご褒美</span>を。</h1>
+    <div class="hero__sub">
+      <span class="badge">本日グレードアップされたお客様限定</span>
+      <span class="gift">Aujua トリートメントを<br>ワンランク上へ。<br><b>Maison Orchidée 20mL オイル</b>プレゼント</span>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>SCROLL</span>
+    <div class="line"></div>
+  </div>
+</header>
+
+<!-- ===================== ② キャンペーン説明 ===================== -->
+<section class="campaign section">
+  <span class="eyebrow reveal">Special for you</span>
+  <h2 class="title reveal d1">ワンランク上の美しさを、<br>体験しませんか？</h2>
+  <div class="rule reveal d2"></div>
+  <p class="lead reveal d2">
+    ご予約いただいた Aujua トリートメントを<br>
+    ワンランク上へ変更されたお客様限定で、<br>
+    <b>Maison Orchidée</b> オイルをプレゼントしています。
+  </p>
+  <p class="lead reveal d3" style="margin-top:22px;">
+    <span class="soft">担当スタイリストが、お客様の髪質に合わせて<br>最適な組み合わせをご提案いたします。</span>
+  </p>
+</section>
+
+<!-- ===================== ③ Aujua 比較カード ===================== -->
+<section class="compare section section--tight">
+  <div class="head">
+    <span class="eyebrow reveal">Aujua Treatment</span>
+    <h2 class="title reveal d1">3つのグレードから、<br>今日の髪へ。</h2>
+    <div class="rule reveal d2"></div>
+  </div>
+  <div class="grade-cards">
+
+    <div class="gcard reveal">
+      <span class="gcard__tag">はじめての方に</span>
+      <div class="gcard__step">GRADE 01</div>
+      <div class="gcard__name">Light</div>
+      <ul>
+        <li>{{CHECK}}基本補修でコンディションを整える</li>
+        <li>{{CHECK}}なめらかな指通りへ</li>
+        <li>{{CHECK}}トリートメントが初めての方におすすめ</li>
+      </ul>
+    </div>
+
+    <div class="chevron reveal">{{CHEV}}</div>
+
+    <div class="gcard gcard--popular reveal">
+      <span class="gcard__tag">人気 No.1</span>
+      <div class="gcard__step">GRADE 02</div>
+      <div class="gcard__name">Standard</div>
+      <ul>
+        <li>{{CHECK}}髪の内部まで補修</li>
+        <li>{{CHECK}}指先まで届くツヤUP</li>
+        <li>{{CHECK}}扱いやすいまとまりのある髪へ</li>
+      </ul>
+    </div>
+
+    <div class="chevron reveal">{{CHEV}}</div>
+
+    <div class="gcard gcard--premium reveal">
+      <span class="gcard__tag">最上級</span>
+      <div class="gcard__step">GRADE 03</div>
+      <div class="gcard__name">Premium</div>
+      <ul>
+        <li>{{CHECK}}最高レベルの集中補修</li>
+        <li>{{CHECK}}圧倒的な濡れ感のあるツヤ</li>
+        <li>{{CHECK}}芯からやわらかな質感</li>
+        <li>{{CHECK}}美しさが長く続く持続力</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== ④ グレードアップ例 ===================== -->
+<section class="upgrade section">
+  <div class="head">
+    <span class="eyebrow reveal">Step up</span>
+    <h2 class="title reveal d1">たとえば、<br>こんなグレードアップ。</h2>
+  </div>
+  <div class="up-flow">
+
+    <div class="up-row reveal d1">
+      <div class="up-cell from">
+        <div class="lbl">FROM</div>
+        <div class="nm">Light</div>
+        <div class="pr">¥—,—</div>
+      </div>
+      <div class="up-arrow">
+        {{ARROW}}
+        <span class="diff">+ ¥—,—</span>
+      </div>
+      <div class="up-cell to">
+        <div class="lbl">TO</div>
+        <div class="nm">Standard</div>
+        <div class="pr">¥—,—</div>
+      </div>
+    </div>
+
+    <div class="up-row reveal d2">
+      <div class="up-cell from">
+        <div class="lbl">FROM</div>
+        <div class="nm">Standard</div>
+        <div class="pr">¥—,—</div>
+      </div>
+      <div class="up-arrow">
+        {{ARROW}}
+        <span class="diff">+ ¥—,—</span>
+      </div>
+      <div class="up-cell to">
+        <div class="lbl">TO</div>
+        <div class="nm">Premium</div>
+        <div class="pr">¥—,—</div>
+      </div>
+    </div>
+
+  </div>
+  <p class="up-note reveal d3">
+    ※ 料金は一例です。実際の金額は担当スタイリストがご案内いたします。
+  </p>
+</section>
+
+<!-- ===================== ⑤ プレゼント紹介 ===================== -->
+<section class="gift-sec section">
+  <div class="head">
+    <span class="eyebrow reveal">Your Gift</span>
+    <h2 class="title reveal d1">サロン帰りを、<br>ご自宅でも。</h2>
+    <div class="rule reveal d2"></div>
+  </div>
+  <div class="gift-visual ph reveal d2" data-label="Maison Orchidée"></div>
+  <p class="gift-meta reveal d3">
+    <b>Maison Orchidée</b> 20mL ／ 3種類から1本プレゼント<br>
+    <a href="https://www.b-exgroup.com/orchidee/" target="_blank" rel="noopener">公式サイトを見る</a>
+  </p>
+
+  <div class="oil-cards">
+
+    <!-- CARE OIL -->
+    <div class="oil oil--care reveal" role="button" tabindex="0" aria-expanded="false">
+      <div class="oil__top">
+        <div class="oil__img ph" data-label="CARE"></div>
+        <div class="oil__head">
+          <div class="oil__kind">CARE OIL</div>
+          <div class="oil__name">ダメージ補修</div>
+          <div class="oil__tease">乾燥やダメージが気になる方へ。</div>
+        </div>
+        <div class="oil__toggle">{{PLUS}}</div>
+      </div>
+      <div class="oil__detail">
+        <div class="oil__detail-inner">
+          乾燥やダメージをケアし、しっとりまとまりのある髪へ導くケアオイル。
+          毛先までうるおいで満たし、扱いやすいコンディションへ整えます。
+          <div class="pt">{{CHECK}}パサつき・ゴワつきが気になる髪に</div>
+          <div class="pt">{{CHECK}}しっとりとしたまとまり感</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLOSS OIL -->
+    <div class="oil oil--gloss reveal d1" role="button" tabindex="0" aria-expanded="false">
+      <div class="oil__top">
+        <div class="oil__img ph" data-label="GLOSS"></div>
+        <div class="oil__head">
+          <div class="oil__kind">GLOSS OIL</div>
+          <div class="oil__name">自然なツヤ</div>
+          <div class="oil__tease">軽やかなツヤが欲しい方へ。</div>
+        </div>
+        <div class="oil__toggle">{{PLUS}}</div>
+      </div>
+      <div class="oil__detail">
+        <div class="oil__detail-inner">
+          軽やかな質感で、髪に美しいツヤを与えるマルチオイル。
+          べたつかず、さらりと自然な仕上がり。髪・ボディ兼用でお使いいただけます。
+          <div class="pt">{{CHECK}}軽い質感で自然なツヤ感</div>
+          <div class="pt">{{CHECK}}髪にもボディにも使える1本</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TINT OIL -->
+    <div class="oil oil--tint reveal d2" role="button" tabindex="0" aria-expanded="false">
+      <div class="oil__top">
+        <div class="oil__img ph" data-label="TINT"></div>
+        <div class="oil__head">
+          <div class="oil__kind">TINT OIL</div>
+          <div class="oil__name">ブリーチ毛専用</div>
+          <div class="oil__tease">ハイトーンカラーの方へ。</div>
+        </div>
+        <div class="oil__toggle">{{PLUS}}</div>
+      </div>
+      <div class="oil__detail">
+        <div class="oil__detail-inner">
+          ブリーチによる黄ばみを抑え、ハイトーンカラーを美しく見せるブリーチ毛専用オイル。
+          透明感のある色味を長く楽しみたい方に。
+          <div class="pt">{{CHECK}}気になる黄ばみをコントロール</div>
+          <div class="pt">{{CHECK}}ハイトーンの透明感をキープ</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== ⑥ 髪質診断風おすすめ ===================== -->
+<section class="diagnose section">
+  <div class="head">
+    <span class="eyebrow reveal">Which is for you?</span>
+    <h2 class="title reveal d1">あなたには、<br>こちらがおすすめ。</h2>
+    <div class="rule reveal d2"></div>
+  </div>
+  <div class="dg-list">
+
+    <div class="dg reveal">
+      <div class="dg__ic">{{ICON_DROP}}</div>
+      <div class="dg__q">ダメージが気になる</div>
+      <div class="dg__arrow">{{ARROW_R}}</div>
+      <div class="dg__ans">CARE</div>
+    </div>
+
+    <div class="dg reveal d1">
+      <div class="dg__ic">{{ICON_SHINE}}</div>
+      <div class="dg__q">ツヤが欲しい</div>
+      <div class="dg__arrow">{{ARROW_R}}</div>
+      <div class="dg__ans">GLOSS</div>
+    </div>
+
+    <div class="dg reveal d2">
+      <div class="dg__ic">{{ICON_STAR}}</div>
+      <div class="dg__q">ブリーチしている</div>
+      <div class="dg__arrow">{{ARROW_R}}</div>
+      <div class="dg__ans">TINT</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== ⑦ クロージング ===================== -->
+<section class="closing section">
+  <div class="closing__mark reveal">COTOCO</div>
+  <h2 class="reveal d1">気になる方は、<br>担当スタイリストまで<br>お気軽にお声掛けください。</h2>
+  <p class="reveal d2">今日の髪に、ちょうどいい一つを。<br>ご一緒にお選びします。</p>
+  <div class="closing__hair reveal d2"></div>
+</section>
+
+<footer class="footer">
+  <span class="b">COTOCO</span>
+  Aujua Treatment × Maison Orchidée
+</footer>
+
+<script>
+/* ---------------------------------------------------------
+   1) SVGアイコンをプレースホルダー文字列から差し込み
+   （HTMLを読みやすく保つための簡易テンプレート展開）
+   --------------------------------------------------------- */
+(function(){
+  var I = {
+    '{{CHECK}}':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    '{{CHEV}}':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+    '{{PLUS}}':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    '{{ARROW}}':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    '{{ARROW_R}}':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    '{{ICON_DROP}}':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
+    '{{ICON_SHINE}}':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg>',
+    '{{ICON_STAR}}':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9.3l-4 4 1 5.7-5-2.9-5 2.9 1-5.7-4-4 5.5-.8z"/></svg>'
+  };
+  var html = document.body.innerHTML;
+  Object.keys(I).forEach(function(k){
+    html = html.split(k).join(I[k]);
+  });
+  document.body.innerHTML = html;
+})();
+
+/* ---------------------------------------------------------
+   2) スクロール・フェードイン（IntersectionObserver）
+   --------------------------------------------------------- */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in');});
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  },{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e);});
+})();
+
+/* ---------------------------------------------------------
+   3) オイルカードの開閉（タップで詳細表示）
+   --------------------------------------------------------- */
+(function(){
+  document.querySelectorAll('.oil').forEach(function(card){
+    var detail = card.querySelector('.oil__detail');
+    function toggle(){
+      var open = card.classList.toggle('open');
+      card.setAttribute('aria-expanded', open ? 'true':'false');
+      detail.style.maxHeight = open ? detail.scrollHeight + 'px' : '0px';
+    }
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

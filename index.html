@@ -242,14 +242,14 @@ h2.title{
 .campaign__oils .mini{
   width:clamp(92px,29vw,132px);height:auto;
   filter:drop-shadow(0 22px 28px rgba(60,46,26,.24));
-  animation:oilFloat 5.4s var(--ease) infinite;
+  animation:oilFloat 8.5s var(--ease) infinite;
 }
 .campaign__oils .mini + .mini{margin-left:-18px;}
 .campaign__oils .mini--mid{
   width:clamp(106px,33vw,152px);position:relative;z-index:1;
-  animation-duration:6.4s;animation-delay:-1.3s;
+  animation-duration:10s;animation-delay:-2s;
 }
-.campaign__oils .mini:nth-child(3){animation-duration:5.8s;animation-delay:-.7s;}
+.campaign__oils .mini:nth-child(3){animation-duration:9.2s;animation-delay:-1.1s;}
 @keyframes oilFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
 .rule{
   width:40px;height:2px;background:var(--gold);
@@ -849,7 +849,7 @@ h2.title{
     var vh = window.innerHeight || document.documentElement.clientHeight;
     var center = r.top + r.height/2;
     // 画面下端(=0) → 画面の上寄り35%(=1) までを進捗に
-    var p = clamp((vh - center) / (vh * 0.62), 0, 1);
+    var p = clamp((vh - center) / (vh * 0.9), 0, 1);
     var eased = p*p*(3 - 2*p); // smoothstep
     var scale = 0.82 + 0.30 * eased;              // 0.82 → 1.12
     var ty = 46 - eased * 120;                     // +46(下) → -74(段落へ被さる)

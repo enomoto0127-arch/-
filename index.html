@@ -123,7 +123,7 @@ h2.title{
   animation:heroZoom 9s var(--ease) forwards;
 }
 @media (min-width:760px){
-  .hero__bg{background-position:center 40%;}
+  .hero__bg{background-position:12% 40%;} /* PCでもモデルの顔が映る位置 */
 }
 @keyframes heroZoom{to{transform:scale(1);}}
 .hero__scrim{
@@ -516,6 +516,45 @@ h2.title{
 
 @media (min-width:640px){
   .oil__img{width:104px;height:128px;}
+}
+
+/* =========================================================
+   PC レイアウト（900px〜）
+   スマホの見た目は変えず、広い画面では画面幅を活かして
+   カードを横並びに展開する（Maison Orchidée 公式の構成を参考）
+   ========================================================= */
+@media (min-width:900px){
+  .section{padding-left:40px;padding-right:40px;}
+
+  /* ② キャンペーン説明：文章は読みやすい幅のまま、オイルを大きく */
+  .campaign__oils .mini{width:150px;}
+  .campaign__oils .mini--mid{width:172px;}
+
+  /* ③ グレードカード：3枚を横並びに */
+  .compare{max-width:1140px;}
+  .grade-cards{flex-direction:row;align-items:stretch;gap:24px;}
+  .grade-cards .gcard{flex:1;min-width:0;}
+  .grade-cards .chevron{display:none;}
+
+  /* ④ グレードアップ例：2つを横並びに */
+  .upgrade{max-width:960px;}
+  .up-flow{flex-direction:row;gap:20px;}
+  .up-row{flex:1;}
+
+  /* ⑤ プレゼント紹介：写真を大きく、オイルカード3枚を横並びに */
+  .gift-sec{max-width:1140px;}
+  .gift-visual{height:400px;}
+  .oil-cards{flex-direction:row;align-items:flex-start;gap:24px;}
+  .oil{flex:1;min-width:0;}
+
+  /* ⑥ 髪質診断：3問を横並びカードに */
+  .diagnose{max-width:1140px;}
+  .dg-list{flex-direction:row;gap:20px;}
+  .dg{
+    flex:1;display:flex;flex-direction:column;align-items:center;
+    text-align:center;gap:14px;padding:30px 20px;
+  }
+  .dg__arrow{display:none;}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;}

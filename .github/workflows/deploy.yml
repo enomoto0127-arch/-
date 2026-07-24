@@ -1,0 +1,56 @@
+name: Deploy LP to Value Server
+
+# index.html / images を変更して push すると、単一HTML(campaign.html)を生成し
+# バリューサーバーへ FTP でアップロードします。
+# 事前に GitHub の Secrets に FTP_HOST / FTP_USER / FTP_PASSWORD / FTP_REMOTE_DIR を登録してください。
+
+on:
+  push:
+    branches:
+      - main
+      - claude/cotoco-campaign-lp-s0125v
+    paths:
+      - "index.html"
+      - "images/**"
+      - "tools/build_single.py"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Build single-file LP (campaign.html)
+        run: python tools/build_single.py campaign.html
+
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Upload to Value Server via FTP(S)
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::FTP_HOST / FTP_USER / FTP_PASSWORD の Secrets が未設定です"
+            exit 1
+          fi
+          REMOTE_DIR="${FTP_REMOTE_DIR:-.}"
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "
+            set ftp:ssl-allow true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate no;
+            put -O '$REMOTE_DIR' campaign.html;
+            bye
+          "
+          echo "アップロード完了: campaign.html -> $REMOTE_DIR"

@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""index.html と images/ から、画像を全て埋め込んだ単一HTML（campaign.html）を生成する。
+   使い方: python tools/build_single.py [出力ファイル名]
+"""
+import base64
+import os
+import re
+import sys
+
+SRC = "index.html"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "campaign.html"
+
+
+def data_uri(path: str) -> str:
+    if not os.path.exists(path):
+        raise SystemExit(f"画像が見つかりません: {path}")
+    mime = "image/png" if path.lower().endswith(".png") else "image/jpeg"
+    with open(path, "rb") as f:
+        b64 = base64.b64encode(f.read()).decode()
+    return f"data:{mime};base64,{b64}"
+
+
+def main() -> None:
+    html = open(SRC, encoding="utf-8").read()
+    # CSS の url("images/..") を data URI に
+    html = re.sub(r'url\("(images/[^"]+)"\)',
+                  lambda m: f'url("{data_uri(m.group(1))}")', html)
+    # <img src="images/.."> を data URI に
+    html = re.sub(r'src="(images/[^"]+)"',
+                  lambda m: f'src="{data_uri(m.group(1))}"', html)
+
+    if "images/" in html:
+        raise SystemExit("埋め込み漏れがあります（images/ の参照が残っています）")
+
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(html)
+    print(f"built {OUT} ({len(html.encode('utf-8')) / 1048576:.2f} MB)")
+
+
+if __name__ == "__main__":
+    main()

@@ -75,7 +75,7 @@ h2.title{
   margin-bottom:26px;
 }
 .lead{
-  font-size:clamp(15px,4vw,17px);
+  font-size:clamp(16px,4.3vw,18px);
   color:var(--ink);
   line-height:2.05;
 }
@@ -118,7 +118,7 @@ h2.title{
   position:absolute;inset:0;z-index:0;
   /* メインビジュアル：ツヤ髪の女性＋Maison Orchidée（画像URLは差し替えブロック参照） */
   background-color:#d9cdbe;
-  background-size:cover;background-position:26% 42%;
+  background-size:cover;background-position:12% 40%;
   transform:scale(1.08);
   animation:heroZoom 9s var(--ease) forwards;
 }
@@ -151,10 +151,13 @@ h2.title{
   opacity:0;
   animation:fadeUp 1.2s var(--ease) .6s forwards;
 }
-.hero h1 .accent{color:var(--gold-soft);}
+.hero h1 .accent{
+  color:var(--gold);
+  text-shadow:0 1px 2px rgba(18,11,4,.85),0 1px 7px rgba(18,11,4,.6),0 2px 22px rgba(0,0,0,.4);
+}
 .hero__sub{
   margin-top:30px;
-  font-size:14px;
+  font-size:15px;
   line-height:2;
   letter-spacing:.05em;
   opacity:0;
@@ -162,14 +165,19 @@ h2.title{
 }
 .hero__sub .badge{
   display:inline-block;
-  border:1px solid rgba(255,255,255,.55);
-  border-radius:999px;
-  padding:7px 18px;
-  font-size:11px;
-  letter-spacing:.18em;
+  background:rgba(22,15,8,.34);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:16px;
+  padding:10px 22px;
+  font-size:12px;
+  line-height:1.75;
+  letter-spacing:.14em;
   margin-bottom:18px;
+  text-shadow:0 1px 3px rgba(0,0,0,.5);
+  -webkit-backdrop-filter:blur(4px);
   backdrop-filter:blur(4px);
 }
+.hero__sub .badge b{color:#d8bf86;font-weight:600;}
 .hero__sub .gift{
   font-family:var(--serif);
   font-size:17px;
@@ -299,7 +307,7 @@ h2.title{
 }
 .gcard ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
 .gcard li{
-  font-size:14.5px;color:var(--ink);display:flex;align-items:center;gap:11px;
+  font-size:15.5px;color:var(--ink);display:flex;align-items:center;gap:11px;
 }
 .gcard li svg{flex:none;width:16px;height:16px;color:var(--gold);}
 /* Premium はデザイン済みカード画像をそのまま表示 */
@@ -340,7 +348,7 @@ h2.title{
 }
 .up-arrow svg{width:26px;height:26px;}
 .up-note{
-  text-align:center;font-size:12.5px;color:var(--muted);margin-top:24px;line-height:1.9;
+  text-align:center;font-size:14px;color:var(--muted);margin-top:24px;line-height:1.9;
 }
 
 /* =========================================================
@@ -353,7 +361,7 @@ h2.title{
   background-color:var(--light-gray);background-size:cover;background-position:center 42%;
 }
 .gift-meta{
-  text-align:center;font-size:13px;color:var(--muted);margin-bottom:40px;
+  text-align:center;font-size:14px;color:var(--muted);margin-bottom:40px;
 }
 .gift-meta a{color:var(--gold-deep);border-bottom:1px solid var(--gold-soft);padding-bottom:1px;}
 .oil-cards{display:flex;flex-direction:column;gap:16px;}
@@ -371,14 +379,14 @@ h2.title{
 .oil__head{flex:1;min-width:0;}
 .oil__kind{font-size:10px;letter-spacing:.24em;color:var(--gold);font-weight:600;}
 .oil__name{font-family:var(--serif);font-size:22px;color:var(--black);letter-spacing:.03em;margin:3px 0 4px;}
-.oil__tease{font-size:12.5px;color:var(--muted);line-height:1.7;}
+.oil__tease{font-size:14px;color:var(--muted);line-height:1.85;}
 .oil__scent{
   display:inline-block;margin-top:9px;font-size:10.5px;letter-spacing:.1em;
   color:var(--gold-deep);background:#fbf6ec;border:1px solid #ecdfc6;
   border-radius:999px;padding:3px 11px;
 }
 .gift-concept{
-  text-align:center;font-size:13.5px;line-height:2;color:var(--muted);
+  text-align:center;font-size:14.5px;line-height:2;color:var(--muted);
   margin:22px auto 0;max-width:26em;
 }
 .oil__toggle{
@@ -392,10 +400,10 @@ h2.title{
   max-height:0;overflow:hidden;transition:max-height .55s var(--ease);
 }
 .oil__detail-inner{
-  font-size:14px;line-height:1.95;color:var(--ink);
+  font-size:15px;line-height:1.95;color:var(--ink);
   border-top:1px solid var(--light-gray);margin:0 20px;padding:18px 0 4px;
 }
-.oil__detail-inner .pt{display:flex;gap:9px;margin-top:10px;font-size:13.5px;}
+.oil__detail-inner .pt{display:flex;gap:9px;margin-top:10px;font-size:14.5px;}
 .oil__detail-inner .pt svg{flex:none;width:15px;height:15px;color:var(--gold);margin-top:5px;}
 
 /* =========================================================
@@ -446,7 +454,7 @@ h2.title{
 .dg__icon{
   grid-row:1/2;grid-column:1/2;justify-self:start;
 }
-.dg__q{font-size:15px;color:var(--ink);grid-column:1/2;}
+.dg__q{font-size:16px;color:var(--ink);grid-column:1/2;}
 .dg__ic{
   width:42px;height:42px;border-radius:12px;background:var(--beige-soft);
   display:flex;align-items:center;justify-content:center;color:var(--gold-deep);
@@ -476,7 +484,7 @@ h2.title{
   font-size:clamp(21px,5.6vw,28px);line-height:1.85;color:var(--black);
   letter-spacing:.03em;
 }
-.closing p{margin-top:26px;font-size:14px;color:var(--muted);line-height:2;}
+.closing p{margin-top:26px;font-size:15px;color:var(--muted);line-height:2;}
 .closing__hair{
   width:56px;height:1px;background:var(--gold-soft);margin:38px auto 0;
 }
@@ -505,7 +513,7 @@ h2.title{
     <div class="hero__brand">COTOCO</div>
     <h1>今日だけ、<br>髪にもうひとつ<br><span class="accent">上のご褒美</span>を。</h1>
     <div class="hero__sub">
-      <span class="badge">本日グレードアップされたお客様限定</span>
+      <span class="badge">本日<b>クーポンをグレードアップ</b>された<br>お客様<b>限定</b></span>
       <span class="gift">Aujua トリートメントを<br>ワンランク上へ。<br><b>Maison Orchidée 20mL オイル</b>プレゼント</span>
     </div>
   </div>

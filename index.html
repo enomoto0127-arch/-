@@ -219,7 +219,6 @@ h2.title{
    ========================================================= */
 .campaign{
   background:var(--off-white);position:relative;overflow:hidden;
-  padding-bottom:clamp(120px,34vw,180px);
 }
 .campaign .lead{margin-top:6px;}
 /* テキストは前面。背面のフロストで、被ってくるオイルの上でも読みやすく */
@@ -238,14 +237,11 @@ h2.title{
 .campaign__copy .lead{
   text-shadow:0 0 9px var(--off-white),0 0 9px var(--off-white),0 0 4px var(--off-white);
 }
-/* プレゼントのミニオイルを中央に配置。スクロールで上昇し、文字セクションへ被さる（JS制御） */
+/* プレゼントのミニオイルを、文章のすぐ下に中央配置（通常フロー） */
 .campaign__oils{
-  position:absolute;left:0;right:0;margin:0 auto;width:max-content;
-  bottom:clamp(18px,6vw,44px);z-index:1;
+  margin:40px auto 0;width:max-content;max-width:100%;
   display:flex;justify-content:center;align-items:flex-end;
-  transform-origin:center bottom;
-  will-change:transform,opacity;
-  opacity:0;pointer-events:none;
+  pointer-events:none;
 }
 .campaign__oils .mini{
   width:clamp(92px,29vw,132px);height:auto;
@@ -311,11 +307,34 @@ h2.title{
 }
 .gcard li svg{flex:none;width:16px;height:16px;color:var(--gold);}
 /* Premium はデザイン済みカード画像をそのまま表示 */
+/* Premium：他カードと同じ写真＋テキスト構成。ゴールドで最上級の質感を演出 */
 .gcard--premium{
-  padding:0;border:none;background:none;overflow:hidden;
-  box-shadow:0 24px 50px -22px rgba(90,60,80,.42);
+  border-color:var(--gold-soft);
+  box-shadow:0 26px 54px -22px rgba(120,80,60,.45);
 }
-.gcard--premium .gcard__full{width:100%;height:auto;display:block;}
+.gcard--premium .gcard__photo{height:160px;position:relative;overflow:hidden;}
+/* バナー写真をごくゆっくりズーム（Ken Burns）。ヒーローと同じ穏やかな質感。タグは動かさない */
+.gcard--premium .gcard__photo::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background-size:cover;background-position:center 40%;
+  animation:premiumPan 18s var(--ease) infinite alternate;
+}
+.gcard--premium .gcard__tag{z-index:2;}
+@keyframes premiumPan{from{transform:scale(1);}to{transform:scale(1.06);}}
+/* PC：ホバーでそっと持ち上がる */
+@media (hover:hover){
+  .gcard--premium:hover{transform:translateY(-6px);box-shadow:0 34px 62px -24px rgba(120,80,60,.5);}
+}
+.gcard--premium .gcard__tag{
+  color:var(--gold-deep);border-color:var(--gold-soft);background:#fbf6ec;
+}
+.gcard--premium .gcard__step{color:var(--gold-deep);}
+.gcard--premium .gcard__name{color:var(--gold-deep);margin:6px 0 12px;}
+.gcard--premium ul{gap:9px;}
+.gcard__catch{
+  font-family:var(--serif);font-size:15.5px;line-height:1.7;letter-spacing:.03em;
+  color:var(--gold-deep);margin:-6px 0 14px;
+}
 .gcard--popular .gcard__tag{
   color:var(--gold-deep);border-color:var(--gold-soft);background:#fbf6ec;
 }
@@ -415,6 +434,7 @@ h2.title{
 .hero__bg           {background-image:url("images/hero.jpg");}
 .gcard--light .gcard__photo{background-image:url("images/quench.jpg");background-position:center 58%;}
 .gcard--std   .gcard__photo{background-image:url("images/aquaveer.jpg");background-position:center 46%;}
+.gcard--premium .gcard__photo::before{background-image:url("images/premium.jpg");}
 .diagnose__bg .b1{background-image:url("images/collage1.jpg");}
 .diagnose__bg .b2{background-image:url("images/collage2.jpg");}
 .diagnose__bg .b3{background-image:url("images/collage3.jpg");}
@@ -584,9 +604,19 @@ h2.title{
 
     <div class="chevron reveal">{{CHEV}}</div>
 
-    <div class="gcard gcard--premium reveal">
-      <img class="gcard__full" src="images/premium.jpg"
-           alt="Aujua Premium｜芯から満たし、ゆがみまで整える。アルティール×インメトリィ">
+    <div class="gcard gcard--photo gcard--premium reveal">
+      <div class="gcard__photo" role="img" aria-label="Aujua トリートメント 全ラインナップ">
+        <span class="gcard__tag">最上級</span>
+      </div>
+      <div class="gcard__step">GRADE 03</div>
+      <div class="gcard__name">Premium</div>
+      <p class="gcard__catch">芯から満たし、ゆがみまで整える。</p>
+      <ul>
+        <li>{{CHECK}}アルティールで芯からうるおいを補給</li>
+        <li>{{CHECK}}インメトリィで髪のゆがみにアプローチ</li>
+        <li>{{CHECK}}圧倒的なツヤとやわらかな質感</li>
+        <li>{{CHECK}}サロン帰りの美しさが長く続く</li>
+      </ul>
     </div>
 
   </div>
@@ -834,39 +864,6 @@ h2.title{
       if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
     });
   });
-})();
-
-/* ---------------------------------------------------------
-   4) キャンペーンのオイル：スクロールに連動して手前へせり出す
-   （スクロール量に応じて 拡大＋上昇＋フェード）
-   --------------------------------------------------------- */
-(function(){
-  var oils = document.querySelector('.campaign__oils');
-  if(!oils) return;
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
-    oils.style.opacity = 1;
-    return;
-  }
-  var ticking = false;
-  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
-  function update(){
-    ticking = false;
-    var r = oils.getBoundingClientRect();
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    var center = r.top + r.height/2;
-    // 画面下端(=0) → 画面の上寄り35%(=1) までを進捗に
-    var p = clamp((vh - center) / (vh * 0.9), 0, 1);
-    var eased = p*p*(3 - 2*p); // smoothstep
-    var scale = 0.82 + 0.30 * eased;              // 0.82 → 1.12
-    var ty = 46 - eased * 120;                     // +46(下) → -74(段落へ被さる)
-    oils.style.transform = 'translateY(' + ty.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
-    oils.style.opacity = (0.30 + 0.70 * eased).toFixed(3);
-  }
-  function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  window.addEventListener('resize', onScroll, {passive:true});
-  window.addEventListener('load', update);
-  update();
 })();
 </script>
 </body>

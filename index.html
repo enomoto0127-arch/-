@@ -524,7 +524,9 @@ h2.title{
    カードを横並びに展開する（Maison Orchidée 公式の構成を参考）
    ========================================================= */
 @media (min-width:900px){
-  .section{padding-left:40px;padding-right:40px;}
+  /* PCでは上下余白を締めて間延びを防ぐ（スマホは clamp のまま） */
+  .section{padding:96px 40px;}
+  .section--tight{padding-top:72px;}
 
   /* ② キャンペーン説明：文章は読みやすい幅のまま、オイルを大きく */
   .campaign__oils .mini{width:150px;}
@@ -544,6 +546,7 @@ h2.title{
   /* ⑤ プレゼント紹介：写真を大きく、オイルカード3枚を横並びに */
   .gift-sec{max-width:1140px;}
   .gift-visual{height:400px;}
+  .gift-concept{max-width:none;} /* PCでは1文を折り返さず表示 */
   .oil-cards{flex-direction:row;align-items:flex-start;gap:24px;}
   .oil{flex:1;min-width:0;}
 

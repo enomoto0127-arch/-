@@ -1,7 +1,7 @@
 name: Deploy LP to Value Server
 
-# index.html / images を変更して push すると、単一HTML(campaign.html)を生成し
-# バリューサーバーへ FTP でアップロードします。
+# index.html / reserve.html / images を変更して push すると、単一HTML
+# (campaign.html / reserve.html)を生成し、バリューサーバーへ FTP でアップロードします。
 # 事前に GitHub の Secrets に FTP_HOST / FTP_USER / FTP_PASSWORD / FTP_REMOTE_DIR を登録してください。
 
 on:
@@ -11,6 +11,7 @@ on:
       - claude/cotoco-campaign-lp-s0125v
     paths:
       - "index.html"
+      - "reserve.html"
       - "images/**"
       - "tools/build_single.py"
       - ".github/workflows/deploy.yml"
@@ -29,7 +30,10 @@ jobs:
           python-version: "3.x"
 
       - name: Build single-file LP (campaign.html)
-        run: python tools/build_single.py campaign.html
+        run: python tools/build_single.py campaign.html index.html
+
+      - name: Build single-file LP (reserve.html)
+        run: python tools/build_single.py reserve.html reserve.html
 
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install -y lftp
@@ -51,6 +55,7 @@ jobs:
             set ftp:ssl-protect-data true;
             set ssl:verify-certificate no;
             put -O '$REMOTE_DIR' campaign.html;
+            put -O '$REMOTE_DIR' reserve.html;
             bye
           "
-          echo "アップロード完了: campaign.html -> $REMOTE_DIR"
+          echo "アップロード完了: campaign.html, reserve.html -> $REMOTE_DIR"

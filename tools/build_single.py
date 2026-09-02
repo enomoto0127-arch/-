@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""index.html と images/ から、画像を全て埋め込んだ単一HTML（campaign.html）を生成する。
-   使い方: python tools/build_single.py [出力ファイル名]
+"""ソースHTML と images/ から、画像を全て埋め込んだ単一HTMLを生成する。
+   使い方: python tools/build_single.py [出力ファイル名] [入力ファイル名]
+   入力ファイル名省略時は index.html を使用（従来どおり）。
 """
 import base64
 import os
 import re
 import sys
 
-SRC = "index.html"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "campaign.html"
+SRC = sys.argv[2] if len(sys.argv) > 2 else "index.html"
 
 
 def data_uri(path: str) -> str:

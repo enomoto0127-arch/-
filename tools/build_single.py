@@ -30,8 +30,10 @@ def main() -> None:
     html = re.sub(r'src="(images/[^"]+)"',
                   lambda m: f'src="{data_uri(m.group(1))}"', html)
 
-    if "images/" in html:
-        raise SystemExit("埋め込み漏れがあります（images/ の参照が残っています）")
+    # 実際の画像参照だけを検査する。コメントや説明文中の "images/" には反応させない。
+    leftover = re.findall(r"""(?:url\(["']?|src=["'])images/[^"')]+""", html)
+    if leftover:
+        raise SystemExit("埋め込み漏れがあります: " + ", ".join(sorted(set(leftover))[:5]))
 
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(html)

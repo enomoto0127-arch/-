@@ -1,7 +1,8 @@
 name: Deploy LP to Value Server
 
-# index.html / reserve.html / images を変更して push すると、単一HTML
-# (campaign.html / reserve.html)を生成し、バリューサーバーへ FTP でアップロードします。
+# index.html / reserve.html / images を変更して push すると、画像を埋め込んだ単一HTMLを
+# dist/ 配下に生成し（campaign.html / reserve.html）、バリューサーバーへ FTP でアップロードします。
+# ビルド出力は必ず dist/ に書き出すこと。ソースと同じ名前に直接出力するとソースを上書きしてしまいます。
 # 事前に GitHub の Secrets に FTP_HOST / FTP_USER / FTP_PASSWORD / FTP_REMOTE_DIR を登録してください。
 
 on:
@@ -29,11 +30,11 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Build single-file LP (campaign.html)
-        run: python tools/build_single.py campaign.html index.html
-
-      - name: Build single-file LP (reserve.html)
-        run: python tools/build_single.py reserve.html reserve.html
+      - name: Build single-file LPs into dist/
+        run: |
+          mkdir -p dist
+          python tools/build_single.py dist/campaign.html index.html
+          python tools/build_single.py dist/reserve.html reserve.html
 
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install -y lftp
@@ -54,8 +55,8 @@ jobs:
             set ftp:ssl-allow true;
             set ftp:ssl-protect-data true;
             set ssl:verify-certificate no;
-            put -O '$REMOTE_DIR' campaign.html;
-            put -O '$REMOTE_DIR' reserve.html;
+            put -O '$REMOTE_DIR' dist/campaign.html;
+            put -O '$REMOTE_DIR' dist/reserve.html;
             bye
           "
           echo "アップロード完了: campaign.html, reserve.html -> $REMOTE_DIR"
